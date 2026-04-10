@@ -34,6 +34,7 @@
   </div>
 </template>
 <script>
+
 export default {
     name: 'LoginView',
     data() {
@@ -44,27 +45,17 @@ export default {
     },
     methods: {
         async login() {
-            try {
-                const response = await fetch(`${import.meta.env.VITE_API_URL}/login`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'accept': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        email: this.email,
-                        password: this.password,
-                    }),
-                });
+           try {
+              const response = await this.$axios.post('/login', {
+                  email: this.email,
+                  password: this.password,
+              });
 
-                if (!response.ok) {
-                    throw new Error('Login failed');
-                }
+              const data = response.data;
+              console.log('Login successful:', data);
 
-                const data = await response.json();
-                console.log('Login successful:', data);
             } catch (error) {
-                console.error('Error:', error);
+                console.error('Error:', error.response?.data || error.message);
             }
         },
     },
